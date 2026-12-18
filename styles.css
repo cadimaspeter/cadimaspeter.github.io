@@ -423,6 +423,28 @@ nav {
   justify-content: center;
 }
 
+.media-frame.has-img::before,
+.media-frame.is-embed::before,
+.media-frame.is-link::before{ display:none; }   /* hide the "+" placeholder */
+
+.media-frame.has-img{ display:block; aspect-ratio:auto; overflow:hidden; border:1px solid rgba(255,255,255,.12); }
+.media-frame.has-img img{ width:100%; height:auto; display:block; }
+
+.media-frame.is-embed{ display:block; aspect-ratio:auto; border:none; background:none; min-height:420px; }
+.media-frame.is-embed .instagram-media{ margin:0 auto !important; }
+
+.media-frame.is-link{
+  flex-direction:column; gap:14px; padding:24px; text-align:center;
+  border-style:solid; border-color:rgba(56,189,248,.35);
+  background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(56,189,248,.08));
+}
+.media-frame.is-link .link-host{ font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.06em; color:rgba(255,255,255,.7); word-break:break-word; }
+.media-frame.is-link .link-cta{ font-size:13px; font-weight:700; letter-spacing:.04em; color:#fff; padding:10px 16px; border:1px solid rgba(255,255,255,.35); border-radius:9px; transition:background .3s, color .3s; }
+.media-frame.is-link:hover .link-cta{ background:#fff; color:var(--navy); }
+
+.media-row{ align-items:start; }          /* tall embeds and shorter images can share a row */
+.carousel-track{ align-items:flex-start; } /* each slide keeps its own height */
+
 .media-frame::before {
   content: "+";
   font-family: 'DM Mono', monospace;
